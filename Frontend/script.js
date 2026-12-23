@@ -8,7 +8,7 @@ for (let i = 8; i > 0; i--) {
     row.classList.add("row");
     for (let j = 0; j < 8; j++) {
         const square = document.createElement("div");
-        const colour = ((i + j) % 2 === 0) ? "light" : "dark";
+        const colour = ((i + j + 1) % 2 === 0) ? "light" : "dark";
         console.log(colour);
         square.id = files[j] + i;
         square.classList.add("square")
