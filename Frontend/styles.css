@@ -1,0 +1,16 @@
+#board {
+    display: flex;
+    flex-direction: column;
+
+}
+
+.row {
+    display: flex;
+}
+
+.square {
+    height: 85px;
+    width: 85px;
+    border: 1px solid black;
+}
+
