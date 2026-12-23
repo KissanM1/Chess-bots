@@ -14,3 +14,10 @@
     border: 1px solid black;
 }
 
+.light {
+    background-color: #769656;
+}
+
+.dark {
+    background-color: #eeeed2;
+}
