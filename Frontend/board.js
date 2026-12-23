@@ -1,0 +1,45 @@
+function generateBoard(fen) {
+    const board = document.getElementById("board");
+    const files = "abcdefgh";
+    const position = fen.split("/", 8);
+
+    const map = {
+        "r" : "./images/black-rook.JPG",
+        "n" : "./images/black-knight.JPG",
+        "b" : "./images/black-bishop.JPG",
+        "q" : "./images/black-queen.JPG",
+        "k" : "./images/black-king.JPG",
+        "p" : "./images/black-pawn.JPG",
+        "R" : "./images/white-pawn.JPG",
+        "N" : "./images/white-knight.JPG",
+        "B" : "./images/white-bishop.JPG",
+        "Q" : "./images/white-queen.JPG",
+        "K" : "./images/white-king.JPG",
+        "P" : "./images/white-pawn.JPG",
+    }
+
+
+    for (let i = 8; i > 0; i--) { 
+        const row = document.createElement("div");
+        const positionRow = position[8 - i];
+        row.id = "row" + i;
+        row.classList.add("row");
+        for (let j = 0; j < 8; j++) {
+            const square = document.createElement("div");
+            const colour = ((i + j + 1) % 2 === 0) ? "light" : "dark";
+            
+            if (!(positionRow[j] === "-")) {
+                let imgRef = map[positionRow[j]];
+                let img = document.createElement("img");
+                img.src = imgRef;
+                square.appendChild(img);
+            }
+
+            square.id = files[j] + i;
+            square.classList.add("square")
+            square.classList.add(colour);
+            row.appendChild(square);
+        }
+        board.appendChild(row);
+    }
+}
