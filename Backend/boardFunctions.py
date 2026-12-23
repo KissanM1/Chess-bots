@@ -1,3 +1,5 @@
+import chess
+
 def mFEN(fen):
     output = ''
     files = {'r', 'n', 'b', 'q', 'k', 'p', '/'}
@@ -9,5 +11,20 @@ def mFEN(fen):
             output += '-'*(int(letter))
 
     return output
+
+def getPlayerMove(moves):
+    for move in moves:
+        print(move.uci())
+    print()
+    try:
+        playerMove = chess.Move.from_uci(input("Your move: "))
+    except ValueError:
+        playerMove = None
+
+    if (playerMove not in moves):
+        print("Invalid move. Try again.")
+        return getPlayerMove(moves)
+    
+    return playerMove
 
 print(mFEN("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR"))
