@@ -10,7 +10,7 @@ function generateBoard(fen) {
         "q" : "./images/black-queen.JPG",
         "k" : "./images/black-king.JPG",
         "p" : "./images/black-pawn.JPG",
-        "R" : "./images/white-pawn.JPG",
+        "R" : "./images/white-rook.JPG",
         "N" : "./images/white-knight.JPG",
         "B" : "./images/white-bishop.JPG",
         "Q" : "./images/white-queen.JPG",
@@ -18,6 +18,7 @@ function generateBoard(fen) {
         "P" : "./images/white-pawn.JPG",
     }
 
+    board.replaceChildren();
 
     for (let i = 8; i > 0; i--) { 
         const row = document.createElement("div");
@@ -48,3 +49,9 @@ async function fetchBoard() {
     const position = await fetch("http://127.0.0.1:8000/");
     return position.json();
 }
+
+async function makeAiMove() {
+    const position = await fetch("http://127.0.0.1:8000/AiMove", {method: "POST"});
+    return position.json();
+}
+

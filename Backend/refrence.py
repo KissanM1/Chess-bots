@@ -19,3 +19,4 @@ while not board.is_game_over():
 
 print(board)
 print(board.outcome())
+
