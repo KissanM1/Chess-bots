@@ -1,7 +1,9 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-import chess
 import main
+import boardFunctions
+import aiFunctions
+
 
 api = FastAPI()
 api.add_middleware(
@@ -14,7 +16,13 @@ api.add_middleware(
 @api.get('/')
 def getCurrentPosition():
     return {"position" : main.position,
-            "moves" : main.moves}
+            "moves"    : main.moves}
 
-# @api.post('/playerMove')
-# def playerMove():
+@api.post('/AiMove')
+def AiMove():
+    main.board.push(aiFunctions.getRandMove(main.moves))
+    main.moves = list(main.board.legal_moves)
+    main.position = boardFunctions.mFEN(main.board.fen())
+
+    return {"position" : main.position,
+            "moves"    : main.moves}

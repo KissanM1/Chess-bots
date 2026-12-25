@@ -26,5 +26,3 @@ def getPlayerMove(moves):
         return getPlayerMove(moves)
     
     return playerMove
-
-print(mFEN("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR"))
