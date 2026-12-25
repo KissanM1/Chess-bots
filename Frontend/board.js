@@ -43,3 +43,8 @@ function generateBoard(fen) {
         board.appendChild(row);
     }
 }
+
+async function fetchBoard() {
+    const position = await fetch("http://127.0.0.1:8000/");
+    return position.json();
+}
