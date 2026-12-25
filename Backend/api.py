@@ -1,8 +1,9 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+import chess
+import main
 
 api = FastAPI()
-from fastapi.middleware.cors import CORSMiddleware
-
 api.add_middleware(
     CORSMiddleware,
     allow_origins=["http://127.0.0.1:5500"],
@@ -10,12 +11,10 @@ api.add_middleware(
     allow_headers=["*"],
 )
 
-position = "rnbqkbnr/pppppppp/--------/--------/--------/--------/PPPPPPPP/RNBQKBNR"
-
 @api.get('/')
 def getCurrentPosition():
-    return {"position" : position}
+    return {"position" : main.position,
+            "moves" : main.moves}
 
-
-
-
+# @api.post('/playerMove')
+# def playerMove():

@@ -1,6 +1,9 @@
 async function main() {
-    const mFEN = (await fetchBoard()).position;
-    console.log(mFEN)
+    const info = await fetchBoard();
+    const mFEN = info.position;
+    const moves = info.moves;
+    console.log(mFEN);
+    console.log(moves);
     generateBoard(mFEN);     
 }
 
