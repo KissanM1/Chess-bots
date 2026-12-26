@@ -55,3 +55,13 @@ async function makeAiMove() {
     return position.json();
 }
 
+
+async function getMoves() {
+    const data = await fetch("http://127.0.0.1:8000/moves")
+    return data.json();
+}
+
+async function makePlayerMove(uic) {
+    const data = await fetch(`http://127.0.0.1:8000/PlayerMove/${uic}`, {method: "POST"});
+    return data.json();
+}

@@ -12,17 +12,8 @@ def mFEN(fen):
 
     return output
 
-def getPlayerMove(moves):
+def getMovesUCI(moves):
+    output = []
     for move in moves:
-        print(move.uci())
-    print()
-    try:
-        playerMove = chess.Move.from_uci(input("Your move: "))
-    except ValueError:
-        playerMove = None
-
-    if (playerMove not in moves):
-        print("Invalid move. Try again.")
-        return getPlayerMove(moves)
-    
-    return playerMove
+        output.append(move.uci())
+    return output
