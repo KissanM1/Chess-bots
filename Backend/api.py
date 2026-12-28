@@ -16,8 +16,7 @@ api.add_middleware(
 
 @api.get('/')
 def getCurrentPosition():
-    return {"position" : main.position,
-            "moves"    : main.moves}
+    return {"position" : main.position }
 
 @api.get('/moves')
 def getMoves():
@@ -35,7 +34,6 @@ def AiMove():
     main.position = boardFunctions.mFEN(main.board.fen())
 
     return {"position" : main.position,
-            "moves"    : main.moves,
             "gameOver": main.board.is_game_over()}
 
 @api.post('/PlayerMove/{uic}')
@@ -54,7 +52,7 @@ def playerMove(uic):
         main.position = boardFunctions.mFEN(main.board.fen())
     
     return {"position" : main.position,
-            "moves"    : main.moves,
-            "valid"    : valid}
+            "valid"    : valid,
+            "gameOver" : main.board.is_game_over()}
 
 
