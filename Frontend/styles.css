@@ -15,9 +15,17 @@
 }
 
 .light {
-    background-color: #769656;
+    background-color: #eeeed2;
 }
 
 .dark {
-    background-color: #eeeed2;
+    background-color: #769656;
+}
+
+.light.highlighted {
+    background-color: #f5f682;
+}
+
+.dark.highlighted {
+    background-color: #bbcb44;
 }

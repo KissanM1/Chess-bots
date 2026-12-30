@@ -1,7 +1,9 @@
-function generateBoard(fen) {
+async function generateBoard(fen) {
     const board = document.getElementById("board");
     const files = "abcdefgh";
     const position = fen.split("/", 8);
+    const moves = await getMoves();
+    const moveMatrix = parseMoves(moves.moves);
 
     const map = {
         "r" : "./images/black-rook.JPG",
@@ -27,7 +29,12 @@ function generateBoard(fen) {
         row.classList.add("row");
         for (let j = 0; j < 8; j++) {
             const square = document.createElement("div");
+            square.id = files[j] + i;
+
             const colour = ((i + j + 1) % 2 === 0) ? "light" : "dark";
+            const piecePos = squareToIndex(square.id);
+            const pieceMoves = moveMatrix[piecePos[0]][piecePos[1]];
+            // console.log(pieceMoves)
             
             if (!(positionRow[j] === "-")) {
                 let imgRef = map[positionRow[j]];
@@ -36,9 +43,12 @@ function generateBoard(fen) {
                 square.appendChild(img);
             }
 
-            square.id = files[j] + i;
             square.classList.add("square")
             square.classList.add(colour);
+            square.addEventListener("click", () => {
+                highlight(pieceMoves);
+            });
+
             row.appendChild(square);
         }
         board.appendChild(row);
