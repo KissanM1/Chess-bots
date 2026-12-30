@@ -54,5 +54,3 @@ def playerMove(uic):
     return {"position" : main.position,
             "valid"    : valid,
             "gameOver" : main.board.is_game_over()}
-
-

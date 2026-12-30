@@ -21,6 +21,7 @@ async function generateBoard(fen) {
     }
 
     board.replaceChildren();
+    let selected = null;
 
     for (let i = 8; i > 0; i--) { 
         const row = document.createElement("div");
@@ -34,7 +35,6 @@ async function generateBoard(fen) {
             const colour = ((i + j + 1) % 2 === 0) ? "light" : "dark";
             const piecePos = squareToIndex(square.id);
             const pieceMoves = moveMatrix[piecePos[0]][piecePos[1]];
-            // console.log(pieceMoves)
             
             if (!(positionRow[j] === "-")) {
                 let imgRef = map[positionRow[j]];
@@ -45,8 +45,24 @@ async function generateBoard(fen) {
 
             square.classList.add("square")
             square.classList.add(colour);
-            square.addEventListener("click", () => {
-                highlight(pieceMoves);
+            square.addEventListener("click", async () => {
+                if (selected && square.classList.contains("highlighted")) {
+                    let move = selected + square.id;
+                    const rowOfSquare = (8 - (square.id)[1])
+                    const piece = position[(8 - selected[1])][squareToColumn(selected)];
+                    console.log(rowOfSquare, piece);
+                    if (piece === 'P' && rowOfSquare === 0 || piece === 'p' && rowOfSquare === 7) {
+                        move += 'q';
+                    }
+
+                    const test = await renderPlayerMove(move);
+                    console.log(move, test);
+                    renderAiMove();
+                } else {
+                    selected = square.id
+                    highlight(pieceMoves);
+                }
+
             });
 
             row.appendChild(square);

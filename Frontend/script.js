@@ -11,14 +11,11 @@ async function renderAiMove() {
     generateBoard(mFEN);  
 
     if (gameOver) {
-        const button = document.getElementById("aiMove");
-        button.disabled = true;
+        console.log("Game Over");
     }
 }
 
-async function renderPlayerMove() {
-    const uci = document.getElementById("playerMove").value;
-
+async function renderPlayerMove(uci) {
     const data = await makePlayerMove(uci);
     const valid = data.valid;
     const gameOver = data.gameOver;
@@ -27,9 +24,10 @@ async function renderPlayerMove() {
         generateBoard(mFEN);  
     }
     if (gameOver) {
-        const button = document.getElementById("aiMove");
-        button.disabled = true;
+        console.log("Game Over");
     }
+
+    return valid;
 }
 
 main();
